@@ -31,3 +31,7 @@ preferred-citation:
   end: 10
   url: "https://coliee.org/documents/Proceedings/2026-Proceedings.pdf"
   notes: "Published in the COLIEE 2026 workshop proceedings, pages 1 to 10."
+  identifiers:
+    - type: url
+      value: "https://arxiv.org/abs/2607.11400"
+      description: "arXiv version"
