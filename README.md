@@ -91,7 +91,21 @@ Each task folder has its own README with the method, the commands to reproduce t
 
 ## Citing this work
 
-If you use this code, please cite the paper. The reference is in [`CITATION.cff`](CITATION.cff), and GitHub will show a "Cite this repository" button. The paper is to appear in the COLIEE 2026 proceedings, and the full bibliographic details will be added here once they are published.
+If you use this code, please cite the paper. GitHub's "Cite this repository" button gives the reference from [`CITATION.cff`](CITATION.cff).
+
+> Amal Saad Alshehri, Nelly Bencomo and Amir Atapour-Abarghouei. 2026. Cross-Architecture LLM Ensembles, Feature-Based Reranking and Retrieval-Augmented Prompting for Legal Information Processing. In *Proceedings of the Workshop on the Thirteenth International Competition on Legal Information Extraction and Entailment (COLIEE 2026)*, pages 1–10, Singapore. [Proceedings](https://coliee.org/documents/Proceedings/2026-Proceedings.pdf), [arXiv:2607.11400](https://arxiv.org/abs/2607.11400).
+
+```bibtex
+@inproceedings{alshehri2026coliee,
+  author    = {Alshehri, Amal Saad and Bencomo, Nelly and Atapour-Abarghouei, Amir},
+  title     = {Cross-Architecture {LLM} Ensembles, Feature-Based Reranking and Retrieval-Augmented Prompting for Legal Information Processing},
+  booktitle = {Proceedings of the Workshop on the Thirteenth International Competition on Legal Information Extraction and Entailment ({COLIEE} 2026)},
+  year      = {2026},
+  pages     = {1--10},
+  address   = {Singapore},
+  note      = {arXiv:2607.11400}
+}
+```
 
 ## Licence
 
