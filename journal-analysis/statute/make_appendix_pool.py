@@ -1,12 +1,11 @@
 """Generates the complete expert-pool appendix (journal article, Appendix).
 
 Lists every configuration in the thirty-expert pool with its base model, parameter count,
-architecture, prompt, release month, availability at submission time and accuracy on the
-258-question validation benchmark. Identities and accuracies are recomputed from the same
+architecture, prompt, release month and accuracy on the 258-question validation benchmark. Identities and accuracies are recomputed from the same
 prediction logs used throughout the article, via selection_policy_analysis.py, so the
 table cannot drift from the analysis. Release months were checked against vendor
 announcements and model cards, and month precision is deliberate, being what availability
-relative to the submission date requires.
+relative to the competition cutoff requires.
 
 Writes appendix_pool.tex and appendix_pool_numbers.json.
 """
@@ -23,7 +22,8 @@ LEDGER = HERE / "appendix_pool_numbers.json"
 # base model -> (display name, parameters, architecture, release month)
 MODELS = {
     "deepseek-r1": ("DeepSeek-R1", "671B", "MoE", "Jan 2025"),
-    "deepseek-v3.1": ("DeepSeek-V3.1", "671B", "MoE", "Aug 2025"),
+    # file prefix kept as logged; the model is DeepSeek-V3 (release month set per run below)
+    "deepseek-v3.1": ("DeepSeek-V3", "671B", "MoE", "Aug 2025"),
     "llama-3.3-70b-instruct": ("Llama-3.3-70B", "70B", "dense", "Dec 2024"),
     "llama-4-maverick": ("Llama-4-Maverick", "400B", "MoE", "Apr 2025"),
     "llama-4-scout": ("Llama-4-Scout", "109B", "MoE", "Apr 2025"),
@@ -37,13 +37,24 @@ MODELS = {
 
 PROMPTS = {
     "standard": "Standard", "concise": "Concise", "cot_strict": "CoT (strict)",
-    "irac": "IRAC", "sc2": "Self-consistency ($k{=}2$)",
-    "sc3": "Self-consistency ($k{=}3$)", "meticulous": "Meticulous",
-    "generous": "Generous", "english": "English", "zs": "Zero-shot",
+    "irac": "IRAC", "meticulous": "Meticulous",
+    "generous": "Generous", "english": "English", "zs": "Standard",
 }
 
-# configurations whose logs completed only after the competition
-POST_COMPETITION_PREFIXES = ("deepseek-v3.1",)
+# Prompt labels that depend on the run, checked against the inference scripts:
+# the "sc" runs sample at a temperature and vote over the samples, and the
+# v3 Standard run of Qwen2.5-72B votes over three calls.
+PROMPT_OVERRIDES = {
+    "qwen3-235b-a22b_sc3_v1": "Sampled ($T{=}0.7$)",
+    "deepseek-r1_sc2_v1": "Sampled ($T{=}0.6$)",
+    "llama-3.3-70b-instruct_sc2_v1": "Sampled ($T{=}0.5$)",
+    "qwen-2.5-72b-instruct_sc2_v1": "Sampled ($T{=}0.5$)",
+    "deepseek-v3.1_sc2_v1": "Sampled ($T{=}0.5$)",
+    "qwen-2.5-72b-instruct_standard_v3": "Standard ($3{\\times}$, $T{=}0.7$)",
+}
+
+# the sampled DeepSeek-V3 run used the March 2025 release (deepseek-chat-v3-0324)
+RELEASE_OVERRIDES = {"deepseek-v3.1_sc2_v1": "Mar 2025"}
 
 
 def parse(name):
@@ -72,19 +83,18 @@ def main():
     for i, name in enumerate(pool):
         mk, pk, variant = parse(name)
         disp, params, arch, released = MODELS[mk]
-        if pk not in PROMPTS:
+        prompt = PROMPT_OVERRIDES.get(name) or PROMPTS.get(pk)
+        if prompt is None:
             raise ValueError(f"unknown prompt {pk!r} in {name}")
-        available = not name.startswith(POST_COMPETITION_PREFIXES)
         rows.append({
             "expert_id": name, "model": disp, "params": params, "arch": arch,
-            "prompt": PROMPTS[pk], "variant": variant, "released": released,
-            "available_at_submission": available,
+            "prompt": prompt, "variant": variant,
+            "released": RELEASE_OVERRIDES.get(name, released),
             "in_du3": name in du3,
             "val_acc_pc": round(float(val_acc[i]), 1),
         })
 
     rows.sort(key=lambda r: (-r["val_acc_pc"], r["model"], r["prompt"]))
-    n_avail = sum(r["available_at_submission"] for r in rows)
     n_du3 = sum(r["in_du3"] for r in rows)
     assert len(rows) == 30 and n_du3 == 9, (len(rows), n_du3)
 
@@ -93,8 +103,7 @@ def main():
         r"Table~\ref{tab:pool} lists every configuration in the thirty-expert "
         r"pool analysed in Section~\ref{sec:selection}: the base model, its "
         r"parameter count and architecture, the prompt, the release month of "
-        r"the base model, whether the configuration was in the search space at "
-        r"submission time, and its accuracy on the 258-question validation "
+        r"the base model, and its accuracy on the 258-question validation "
         r"benchmark. Accuracies are recomputed from the released prediction "
         r"logs. The nine members of the submitted plain vote (DU3) are marked. "
         r"Release dates are given to the month, which is the precision "
@@ -103,23 +112,21 @@ def main():
         r"card and the weights upload.",
         "",
         r"\begin{table}[t]",
-        r"\caption{The complete thirty-expert pool. ``Sub.'' marks the "
-        r"configurations available when the runs were submitted; the two "
-        r"DeepSeek-V3.1 configurations completed only afterwards and appear in "
-        r"the post-competition analysis alone. ``DU3'' marks the nine members "
-        r"of the submitted plain vote. Accuracy (\%) on the 258-question "
-        r"validation benchmark. Ledger: "
-        r"\texttt{appendix\_pool\_numbers.json}.}\label{tab:pool}",
-        r"\begin{tabular}{@{}rlllllcc r@{}}",
+        r"\caption{The complete thirty-expert pool. ``DU3'' marks the nine members "
+        r"of the submitted plain vote. Row 7, DeepSeek-V3 in its August 2025 "
+        r"release, came out after the competition cutoff and is in none of the "
+        r"submitted runs. Sampled and the three-call Standard of row 21 are "
+        r"described in Appendix~\ref{app:prompts}. Accuracy (\%) on the "
+        r"258-question validation benchmark.}\label{tab:pool}",
+        r"\begin{tabular}{@{}rlllllcr@{}}",
         r"\toprule",
-        r"\# & Base model & Par. & Arch. & Prompt & Released & Sub. & DU3 & Acc. \\",
+        r"\# & Base model & Par. & Arch. & Prompt & Released & DU3 & Acc. \\",
         r"\midrule",
     ]
     for i, r in enumerate(rows, 1):
         lines.append(
             f"{i} & {r['model']} & {r['params']} & {r['arch']} & "
             f"{r['prompt']} & {r['released']} & "
-            f"{'\\checkmark' if r['available_at_submission'] else '--'} & "
             f"{'\\checkmark' if r['in_du3'] else '--'} & "
             f"{r['val_acc_pc']:.1f} \\\\"
         )
@@ -133,7 +140,6 @@ def main():
     ledger = {
         "purpose": "complete expert pool listing for app:pool",
         "n_experts": len(rows),
-        "n_available_at_submission": n_avail,
         "n_in_du3": n_du3,
         "n_base_models": len({r["model"] for r in rows}),
         "n_prompts": len({r["prompt"] for r in rows}),
@@ -144,7 +150,7 @@ def main():
         "experts": rows,
     }
     LEDGER.write_text(json.dumps(ledger, indent=2))
-    print(f"{len(rows)} experts, {n_avail} available at submission, "
+    print(f"{len(rows)} experts, "
           f"{n_du3} in DU3, {ledger['n_base_models']} base models, "
           f"{ledger['n_prompts']} prompts, "
           f"val {ledger['val_acc_range_pc'][0]}-{ledger['val_acc_range_pc'][1]}%")

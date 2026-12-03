@@ -1,10 +1,9 @@
 {
   "purpose": "complete expert pool listing for app:pool",
   "n_experts": 30,
-  "n_available_at_submission": 28,
   "n_in_du3": 9,
   "n_base_models": 11,
-  "n_prompts": 10,
+  "n_prompts": 11,
   "val_acc_range_pc": [
     79.1,
     85.3
@@ -19,7 +18,6 @@
       "prompt": "Standard",
       "variant": "v1",
       "released": "Dec 2024",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 85.3
     },
@@ -28,10 +26,9 @@
       "model": "Qwen3-235B-A22B",
       "params": "235B",
       "arch": "MoE",
-      "prompt": "Self-consistency ($k{=}3$)",
+      "prompt": "Sampled ($T{=}0.7$)",
       "variant": "v1",
       "released": "Apr 2025",
-      "available_at_submission": true,
       "in_du3": true,
       "val_acc_pc": 84.9
     },
@@ -43,7 +40,6 @@
       "prompt": "IRAC",
       "variant": "v1",
       "released": "Apr 2025",
-      "available_at_submission": true,
       "in_du3": true,
       "val_acc_pc": 84.5
     },
@@ -52,10 +48,9 @@
       "model": "DeepSeek-R1",
       "params": "671B",
       "arch": "MoE",
-      "prompt": "Zero-shot",
+      "prompt": "Standard",
       "variant": "",
       "released": "Jan 2025",
-      "available_at_submission": true,
       "in_du3": true,
       "val_acc_pc": 84.1
     },
@@ -67,7 +62,6 @@
       "prompt": "IRAC",
       "variant": "v1",
       "released": "Sep 2024",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 84.1
     },
@@ -79,19 +73,17 @@
       "prompt": "Standard",
       "variant": "v1",
       "released": "Apr 2025",
-      "available_at_submission": true,
       "in_du3": true,
       "val_acc_pc": 84.1
     },
     {
       "expert_id": "deepseek-v3.1_standard_v1",
-      "model": "DeepSeek-V3.1",
+      "model": "DeepSeek-V3",
       "params": "671B",
       "arch": "MoE",
       "prompt": "Standard",
       "variant": "v1",
       "released": "Aug 2025",
-      "available_at_submission": false,
       "in_du3": false,
       "val_acc_pc": 83.7
     },
@@ -103,7 +95,6 @@
       "prompt": "Standard",
       "variant": "v1",
       "released": "Apr 2025",
-      "available_at_submission": true,
       "in_du3": true,
       "val_acc_pc": 83.7
     },
@@ -115,7 +106,6 @@
       "prompt": "Concise",
       "variant": "v1",
       "released": "Sep 2024",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 83.7
     },
@@ -127,7 +117,6 @@
       "prompt": "Concise",
       "variant": "v1",
       "released": "Apr 2025",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 83.7
     },
@@ -136,10 +125,9 @@
       "model": "DeepSeek-R1",
       "params": "671B",
       "arch": "MoE",
-      "prompt": "Self-consistency ($k{=}2$)",
+      "prompt": "Sampled ($T{=}0.6$)",
       "variant": "v1",
       "released": "Jan 2025",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 83.3
     },
@@ -151,7 +139,6 @@
       "prompt": "Standard",
       "variant": "v1",
       "released": "Apr 2025",
-      "available_at_submission": true,
       "in_du3": true,
       "val_acc_pc": 83.3
     },
@@ -163,7 +150,6 @@
       "prompt": "Standard",
       "variant": "v1",
       "released": "Mar 2025",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 83.3
     },
@@ -175,7 +161,6 @@
       "prompt": "Meticulous",
       "variant": "v1",
       "released": "Jan 2025",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 82.9
     },
@@ -187,7 +172,6 @@
       "prompt": "CoT (strict)",
       "variant": "v1",
       "released": "Sep 2024",
-      "available_at_submission": true,
       "in_du3": true,
       "val_acc_pc": 82.9
     },
@@ -199,7 +183,6 @@
       "prompt": "Standard",
       "variant": "v1",
       "released": "Sep 2024",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 82.9
     },
@@ -211,7 +194,6 @@
       "prompt": "Generous",
       "variant": "v1",
       "released": "Apr 2025",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 82.9
     },
@@ -220,10 +202,9 @@
       "model": "Llama-3.3-70B",
       "params": "70B",
       "arch": "dense",
-      "prompt": "Self-consistency ($k{=}2$)",
+      "prompt": "Sampled ($T{=}0.5$)",
       "variant": "v1",
       "released": "Dec 2024",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 82.2
     },
@@ -235,7 +216,6 @@
       "prompt": "Standard",
       "variant": "v1",
       "released": "Nov 2024",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 82.2
     },
@@ -244,10 +224,9 @@
       "model": "Qwen2.5-72B",
       "params": "72B",
       "arch": "dense",
-      "prompt": "Self-consistency ($k{=}2$)",
+      "prompt": "Sampled ($T{=}0.5$)",
       "variant": "v1",
       "released": "Sep 2024",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 82.2
     },
@@ -256,10 +235,9 @@
       "model": "Qwen2.5-72B",
       "params": "72B",
       "arch": "dense",
-      "prompt": "Standard",
+      "prompt": "Standard ($3{\\times}$, $T{=}0.7$)",
       "variant": "v3",
       "released": "Sep 2024",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 82.2
     },
@@ -271,7 +249,6 @@
       "prompt": "IRAC",
       "variant": "v1",
       "released": "Dec 2024",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 81.4
     },
@@ -283,7 +260,6 @@
       "prompt": "English",
       "variant": "v1",
       "released": "Sep 2024",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 81.4
     },
@@ -295,7 +271,6 @@
       "prompt": "Standard",
       "variant": "v1",
       "released": "Mar 2025",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 81.0
     },
@@ -307,7 +282,6 @@
       "prompt": "CoT (strict)",
       "variant": "v1",
       "released": "Dec 2024",
-      "available_at_submission": true,
       "in_du3": true,
       "val_acc_pc": 80.6
     },
@@ -319,7 +293,6 @@
       "prompt": "Standard",
       "variant": "v1",
       "released": "Apr 2025",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 80.6
     },
@@ -331,7 +304,6 @@
       "prompt": "Concise",
       "variant": "v1",
       "released": "Dec 2024",
-      "available_at_submission": true,
       "in_du3": true,
       "val_acc_pc": 80.2
     },
@@ -343,19 +315,17 @@
       "prompt": "English",
       "variant": "v1",
       "released": "Dec 2024",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 80.2
     },
     {
       "expert_id": "deepseek-v3.1_sc2_v1",
-      "model": "DeepSeek-V3.1",
+      "model": "DeepSeek-V3",
       "params": "671B",
       "arch": "MoE",
-      "prompt": "Self-consistency ($k{=}2$)",
+      "prompt": "Sampled ($T{=}0.5$)",
       "variant": "v1",
-      "released": "Aug 2025",
-      "available_at_submission": false,
+      "released": "Mar 2025",
       "in_du3": false,
       "val_acc_pc": 79.8
     },
@@ -367,7 +337,6 @@
       "prompt": "Meticulous",
       "variant": "v1",
       "released": "Apr 2025",
-      "available_at_submission": true,
       "in_du3": false,
       "val_acc_pc": 79.1
     }
